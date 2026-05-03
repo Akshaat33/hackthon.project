@@ -1,26 +1,258 @@
 @import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+@custom-variant dark (&:is(.dark *));
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
+  --font-sans: var(--font-sans);
   --font-mono: var(--font-geist-mono);
+  --font-heading: var(--font-sans);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+:root {
+  --background: oklch(0.985 0 0);
+  --foreground: oklch(0.145 0 0);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.145 0 0);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.145 0 0);
+  --primary: oklch(0.55 0.22 265);
+  --primary-foreground: oklch(0.985 0 0);
+  --secondary: oklch(0.96 0.01 265);
+  --secondary-foreground: oklch(0.205 0 0);
+  --muted: oklch(0.97 0 0);
+  --muted-foreground: oklch(0.556 0 0);
+  --accent: oklch(0.96 0.02 265);
+  --accent-foreground: oklch(0.205 0 0);
+  --destructive: oklch(0.577 0.245 27.325);
+  --border: oklch(0.922 0 0);
+  --input: oklch(0.922 0 0);
+  --ring: oklch(0.55 0.22 265);
+  --chart-1: oklch(0.55 0.22 265);
+  --chart-2: oklch(0.65 0.2 160);
+  --chart-3: oklch(0.72 0.18 50);
+  --chart-4: oklch(0.6 0.22 310);
+  --chart-5: oklch(0.7 0.2 30);
+  --radius: 0.75rem;
+  --sidebar: oklch(0.985 0 0);
+  --sidebar-foreground: oklch(0.145 0 0);
+  --sidebar-primary: oklch(0.55 0.22 265);
+  --sidebar-primary-foreground: oklch(0.985 0 0);
+  --sidebar-accent: oklch(0.96 0.01 265);
+  --sidebar-accent-foreground: oklch(0.205 0 0);
+  --sidebar-border: oklch(0.922 0 0);
+  --sidebar-ring: oklch(0.55 0.22 265);
+
+  /* Custom tokens */
+  --glass-bg: oklch(1 0 0 / 70%);
+  --glass-border: oklch(0.9 0 0 / 60%);
+  --glow-primary: oklch(0.55 0.22 265 / 25%);
+}
+
+.dark {
+  --background: oklch(0.12 0.01 265);
+  --foreground: oklch(0.985 0 0);
+  --card: oklch(0.17 0.01 265);
+  --card-foreground: oklch(0.985 0 0);
+  --popover: oklch(0.17 0.01 265);
+  --popover-foreground: oklch(0.985 0 0);
+  --primary: oklch(0.7 0.2 265);
+  --primary-foreground: oklch(0.12 0.01 265);
+  --secondary: oklch(0.22 0.02 265);
+  --secondary-foreground: oklch(0.985 0 0);
+  --muted: oklch(0.22 0.02 265);
+  --muted-foreground: oklch(0.65 0.03 265);
+  --accent: oklch(0.22 0.03 265);
+  --accent-foreground: oklch(0.985 0 0);
+  --destructive: oklch(0.704 0.191 22.216);
+  --border: oklch(1 0 0 / 8%);
+  --input: oklch(1 0 0 / 10%);
+  --ring: oklch(0.7 0.2 265);
+  --chart-1: oklch(0.7 0.2 265);
+  --chart-2: oklch(0.7 0.2 160);
+  --chart-3: oklch(0.75 0.18 50);
+  --chart-4: oklch(0.65 0.22 310);
+  --chart-5: oklch(0.75 0.2 30);
+  --sidebar: oklch(0.14 0.01 265);
+  --sidebar-foreground: oklch(0.985 0 0);
+  --sidebar-primary: oklch(0.7 0.2 265);
+  --sidebar-primary-foreground: oklch(0.985 0 0);
+  --sidebar-accent: oklch(0.22 0.02 265);
+  --sidebar-accent-foreground: oklch(0.985 0 0);
+  --sidebar-border: oklch(1 0 0 / 8%);
+  --sidebar-ring: oklch(0.7 0.2 265);
+
+  /* Custom tokens – dark */
+  --glass-bg: oklch(0.17 0.01 265 / 60%);
+  --glass-border: oklch(1 0 0 / 8%);
+  --glow-primary: oklch(0.7 0.2 265 / 15%);
+}
+
+/* ── Base ── */
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+  html {
+    @apply font-sans scroll-smooth;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* ── Custom Utilities ── */
+@layer utilities {
+  /* Glassmorphism card */
+  .glass {
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    backdrop-filter: blur(16px) saturate(1.8);
+    -webkit-backdrop-filter: blur(16px) saturate(1.8);
+  }
+
+  .glass-strong {
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    backdrop-filter: blur(24px) saturate(2);
+    -webkit-backdrop-filter: blur(24px) saturate(2);
+  }
+
+  /* Glow effect */
+  .glow {
+    box-shadow: 0 0 40px var(--glow-primary), 0 0 80px var(--glow-primary);
+  }
+
+  .glow-sm {
+    box-shadow: 0 0 20px var(--glow-primary);
+  }
+
+  /* Gradient text */
+  .text-gradient {
+    background: linear-gradient(135deg, oklch(0.7 0.2 265), oklch(0.65 0.25 310), oklch(0.7 0.2 200));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  /* Hero gradient backgrounds */
+  .bg-hero-gradient {
+    background:
+      radial-gradient(ellipse 80% 60% at 50% -20%, oklch(0.55 0.22 265 / 15%), transparent),
+      radial-gradient(ellipse 60% 50% at 80% 50%, oklch(0.65 0.25 310 / 10%), transparent),
+      radial-gradient(ellipse 60% 50% at 20% 80%, oklch(0.7 0.2 200 / 8%), transparent);
+  }
+
+  .dark .bg-hero-gradient {
+    background:
+      radial-gradient(ellipse 80% 60% at 50% -20%, oklch(0.55 0.22 265 / 25%), transparent),
+      radial-gradient(ellipse 60% 50% at 80% 50%, oklch(0.65 0.25 310 / 12%), transparent),
+      radial-gradient(ellipse 60% 50% at 20% 80%, oklch(0.7 0.2 200 / 10%), transparent);
+  }
+
+  /* Dashboard bg */
+  .bg-dashboard {
+    background:
+      radial-gradient(ellipse 50% 40% at 90% 10%, oklch(0.55 0.22 265 / 6%), transparent),
+      radial-gradient(ellipse 40% 50% at 10% 90%, oklch(0.65 0.25 310 / 4%), transparent);
+  }
+
+  .dark .bg-dashboard {
+    background:
+      radial-gradient(ellipse 50% 40% at 90% 10%, oklch(0.55 0.22 265 / 10%), transparent),
+      radial-gradient(ellipse 40% 50% at 10% 90%, oklch(0.65 0.25 310 / 6%), transparent);
+  }
+
+  /* Map grid pattern for placeholder */
+  .bg-grid-pattern {
+    background-image:
+      linear-gradient(to right, oklch(0.5 0 0 / 5%) 1px, transparent 1px),
+      linear-gradient(to bottom, oklch(0.5 0 0 / 5%) 1px, transparent 1px);
+    background-size: 40px 40px;
+  }
+
+  /* Smooth scrollbar */
+  .scrollbar-thin {
+    scrollbar-width: thin;
+    scrollbar-color: oklch(0.5 0 0 / 20%) transparent;
+  }
+  .scrollbar-thin::-webkit-scrollbar {
+    width: 6px;
+  }
+  .scrollbar-thin::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  .scrollbar-thin::-webkit-scrollbar-thumb {
+    background-color: oklch(0.5 0 0 / 20%);
+    border-radius: 3px;
+  }
+}
+
+/* ── Animations ── */
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-10px); }
+}
+
+@keyframes pulse-glow {
+  0%, 100% { box-shadow: 0 0 20px var(--glow-primary); }
+  50% { box-shadow: 0 0 40px var(--glow-primary), 0 0 60px var(--glow-primary); }
+}
+
+@keyframes gradient-shift {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+.animate-float {
+  animation: float 6s ease-in-out infinite;
+}
+
+.animate-pulse-glow {
+  animation: pulse-glow 3s ease-in-out infinite;
+}
+
+.animate-gradient {
+  background-size: 200% 200%;
+  animation: gradient-shift 8s ease infinite;
 }
